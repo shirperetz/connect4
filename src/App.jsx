@@ -87,21 +87,21 @@ function App() {
         if (winner !== null) {
             return;
         }
-        setTimer(10);
-
-
         if (movesCount === 0) {
             return;
         }
+
+        setTimer(10);
+
 
         const interval = setInterval(() => {
             setTimer(prev => {
                 if (prev === 1) {
                     setCurrentPlayer(p => (p === 1 ? 2 : 1));
-
                     return 10;
                 }
                 return prev - 1;
+
             });
 
         }, 1000);
