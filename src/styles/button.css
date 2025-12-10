@@ -1,0 +1,18 @@
+/*לשים את הכפתורים*/
+.board-wrapper {
+    position: relative;
+    width: fit-content;
+}
+
+.column-button {
+    background-color: transparent; /* צבע ירוק */
+    border-radius: 0;
+    width: calc(var(--cell-size) + var(--gap-size));
+    height: 100%;
+    /* בטל את קווי המתאר כדי שיראה נקי יותר */
+    border: none;
+    outline: none;
+    cursor: pointer;
+    margin: 0;
+}
+
