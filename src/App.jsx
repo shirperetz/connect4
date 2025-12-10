@@ -87,10 +87,12 @@ function App() {
         if (winner !== null) {
             return;
         }
+        setTimer(10);
 
-        // if (movesCount === 0) {
-        //     return;
-        // }
+
+        if (movesCount === 0) {
+            return;
+        }
 
         const interval = setInterval(() => {
             setTimer(prev => {
@@ -136,10 +138,8 @@ function App() {
                     disabled={movesCount > 0}
                     onChange={(e) => {
                         const newColor = e.target.value;
-                        const oldColor = player1Color;
                         if (newColor === player2Color) {
                             alert("תבחר צבע אחר");
-                            setPlayer1Color(oldColor);
                             return;
                         }
                         setPlayer1Color(newColor)
@@ -153,10 +153,8 @@ function App() {
                     disabled={movesCount > 0}
                     onChange={(e) => {
                         const newColor = e.target.value;
-                        const oldColor = player2Color;
                         if (newColor === player1Color) {
                             alert("תבחר צבע אחר");
-                            setPlayer2Color(oldColor);
                             return;
                         }
                         setPlayer2Color(newColor);
