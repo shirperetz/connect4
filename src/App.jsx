@@ -82,21 +82,21 @@ function App() {
         }, 500);
     }, [currentPlayer, playWithBot, movesCount, board, winner]);
 
+
     useEffect(() => {
-
-
         if (winner !== null) {
             return;
         }
 
-        if (movesCount === 0) {
-            return;
-        }
+        // if (movesCount === 0) {
+        //     return;
+        // }
 
         const interval = setInterval(() => {
             setTimer(prev => {
                 if (prev === 1) {
                     setCurrentPlayer(p => (p === 1 ? 2 : 1));
+
                     return 10;
                 }
                 return prev - 1;
@@ -105,7 +105,7 @@ function App() {
         }, 1000);
 
         return () => clearInterval(interval);
-    }, [currentPlayer, movesCount, winner]);
+    }, [currentPlayer, winner]);
 
 
     return (
@@ -136,23 +136,27 @@ function App() {
                     disabled={movesCount > 0}
                     onChange={(e) => {
                         const newColor = e.target.value;
+                        const oldColor = player1Color;
                         if (newColor === player2Color) {
                             alert("תבחר צבע אחר");
+                            setPlayer1Color(oldColor);
                             return;
                         }
                         setPlayer1Color(newColor)
                     }}
                 />
 
-                <label>Player 2 color:</label>
+                <label>Player 2 color: </label>
                 <input
                     type="color"
                     value={player2Color}
                     disabled={movesCount > 0}
                     onChange={(e) => {
                         const newColor = e.target.value;
+                        const oldColor = player2Color;
                         if (newColor === player1Color) {
-                            alert("תבחר צבע אחר")
+                            alert("תבחר צבע אחר");
+                            setPlayer2Color(oldColor);
                             return;
                         }
                         setPlayer2Color(newColor);
