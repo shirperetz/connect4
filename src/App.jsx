@@ -82,6 +82,7 @@ function App() {
         }, 500);
     }, [currentPlayer, playWithBot, movesCount, board, winner]);
 
+<<<<<<< HEAD
     useEffect(() => {
 
 
@@ -89,10 +90,23 @@ function App() {
             return;
         }
 
+=======
+
+    useEffect(() => {
+        if (winner !== null) {
+            return;
+        }
+>>>>>>> 49c2eefbe106da2be2b25c2f9a1849e3a5d7662d
         if (movesCount === 0) {
             return;
         }
 
+<<<<<<< HEAD
+=======
+        setTimer(10);
+
+
+>>>>>>> 49c2eefbe106da2be2b25c2f9a1849e3a5d7662d
         const interval = setInterval(() => {
             setTimer(prev => {
                 if (prev === 1) {
@@ -100,12 +114,20 @@ function App() {
                     return 10;
                 }
                 return prev - 1;
+<<<<<<< HEAD
+=======
+
+>>>>>>> 49c2eefbe106da2be2b25c2f9a1849e3a5d7662d
             });
 
         }, 1000);
 
         return () => clearInterval(interval);
+<<<<<<< HEAD
     }, [currentPlayer, movesCount, winner]);
+=======
+    }, [currentPlayer, winner]);
+>>>>>>> 49c2eefbe106da2be2b25c2f9a1849e3a5d7662d
 
 
     return (
@@ -144,7 +166,11 @@ function App() {
                     }}
                 />
 
+<<<<<<< HEAD
                 <label>Player 2 color:</label>
+=======
+                <label>Player 2 color: </label>
+>>>>>>> 49c2eefbe106da2be2b25c2f9a1849e3a5d7662d
                 <input
                     type="color"
                     value={player2Color}
@@ -152,7 +178,11 @@ function App() {
                     onChange={(e) => {
                         const newColor = e.target.value;
                         if (newColor === player1Color) {
+<<<<<<< HEAD
                             alert("תבחר צבע אחר")
+=======
+                            alert("תבחר צבע אחר");
+>>>>>>> 49c2eefbe106da2be2b25c2f9a1849e3a5d7662d
                             return;
                         }
                         setPlayer2Color(newColor);
