@@ -1,0 +1,170 @@
+:root {
+    --cell-size: 70px; /* גודל חור */
+    --board-cols: 7; /* מספר עמודות */
+    --board-rows: 6; /* מספר שורות */
+    /*--column-height: 50px; !* גובה אזור הלחיצה *!*/
+    /*--disk-shadow-size:6px; !* משתנה חדש לגודל הצל *!*/
+    --gap-size: 8px;
+    /*--disk-shadow-size:6px;*/
+
+
+
+}
+
+
+
+.board {
+    width: fit-content;
+    display: grid;
+    grid-template-columns: repeat(var(--board-cols), var(--cell-size));
+    grid-template-rows: repeat(var(--board-rows), var(--cell-size));
+    gap: var(--gap-size);
+
+    background-color: #0074e4;
+    padding: 10px;
+    border-radius: 12px;
+
+
+
+}
+
+.hole {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background-color: white;
+
+    border-radius: 50%;
+
+
+    box-shadow: inset 0px 0px 8px rgba(0, 0, 0, 0.4),
+    inset 0px 0px 3px rgba(0, 0, 0, 0.2);
+}
+/*נפילה של דיסקיט*/
+.hole.filled {
+    transition: transform 0.5s ease-out;
+    position: relative;
+}
+
+.hole.filled.falling {
+    animation: drop 0.70s ease-out forwards;
+}
+
+@keyframes drop {
+    0% {
+        transform: translateY(-400px) scale(1.1);
+        opacity: 0.6;
+    }
+    70% {
+        transform: translateY(10px);
+        opacity: 5;
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+
+
+/* הוספה קריטית הבלוק שממקם את הכפתורים מעל הלוח */
+.column-buttons-overlay {
+    position: absolute; /* זה גורם לכל השכבה לרחף */
+    top: 0;
+    left: 6px;
+    height: 100%; /* גורם לו לכסות את כל גובה הלוח */
+    display: flex; /* מסדר את 7 הכפתורים בשורה */
+    z-index: 10; /* מוודא שהכפתורים מעל הדיסקיות */
+}
+
+.timer {
+    position: absolute;
+    top: 170px;
+    right: 100px;
+
+    font-size: 90px;       /* גודל גדול */
+    font-weight: bold;     /* מודגש */
+    color: floralwhite;          /* צבע טקסט */
+    padding: 15px 50px;
+    border-radius: 12px; /* מלבני */
+
+}
+
+.winner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    font-size: 80px;
+    font-weight: bold;
+    text-align: center;
+
+    color: #ff0077;
+    text-shadow: 0 0 20px rgba(255, 0, 120, 0.7),
+    0 0 40px rgba(255, 0, 120, 0.5);
+
+    background: rgba(255, 255, 255, 0.7);
+    padding: 30px 50px;
+    border-radius: 20px;
+
+    border: 4px solid #ff0077;
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+
+    z-index: 9999;
+    animation: pop 0.6s ease-out;
+}
+
+@keyframes pop {
+    0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
+    80% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.bot-toggle {
+    position: fixed;
+    top: 50%;           /* באמצע המסך */
+    left: 20px;         /* צמוד לשמאל */
+    transform: translateY(-50%);  /* ממרכז לגובה */
+
+    background-color: #77b2ff;
+    color: black;
+    font-weight: bold;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(0,0,0,0.3);
+    transition: 0.2s;
+}
+
+.bot-toggle:hover {
+    background-color: #e8ff00;
+    transform: translateY(-50%) scale(1.05);
+}
+
+
+/*כפתור Restard*/
+.restart-btn {
+    position: fixed;
+    top: 65%;          /* מתחת לכפתור של הבוט */
+    left: 20px;
+    transform: translateY(-50%);
+    background-color: #77b2ff;
+    color: black;
+    font-weight: bold;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(0,0,0,0.3);
+    transition: 0.2s;
+}
+
+.restart-btn:hover {
+    background-color: #ff7777;
+    transform: translateY(-50%) scale(1.05);
+}
+
